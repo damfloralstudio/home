@@ -13,10 +13,11 @@ const ERROR_MESSAGE = 'Something went wrong. Please try again or email damfloral
 const SUBMIT_LABEL = 'Continue to secure checkout';
 // Handoff to the homepage inquiry form (read once by script.js, then cleared).
 const PREFILL_KEY = 'dam-inquiry-prefill';
-
+// 1. Add holiday to display list (for the summary and the max limit)
 const PRODUCTS = {
   bouquet: { name: 'Bouquet', plural: 'Bouquets', price: 100, max: 3 },
   arrangement: { name: 'Arrangement', plural: 'Arrangements', price: 200, max: 2 },
+  holiday: { name: 'Holiday Tree', plural: 'Holiday Trees', price: 95, max: 3 },
 };
 
 // Analytics must never break checkout (blocked script, slow load, errors).
@@ -71,7 +72,8 @@ function initOrder(form) {
   const zoneMessage = document.querySelector('#tg-zone-message');
   const zoneInquiry = document.querySelector('#tg-zone-inquiry');
   const moreInquiry = document.querySelector('#tg-more-inquiry');
-  const quantities = { bouquet: 0, arrangement: 0 };
+  // 2. Add holiday:0 to starting quantities
+  const quantities = { bouquet: 0, arrangement: 0, holiday: 0 };
   let quote = null;        // { zip, mode, zone?, area?, feeCents? } for the current ZIP
   let quoteSeq = 0;
   let started = false;
@@ -252,7 +254,8 @@ function initOrder(form) {
     if (submitting || submit.disabled) return;
     const m = method();
     const body = {
-      items: { bouquet: quantities.bouquet, arrangement: quantities.arrangement },
+      // 3. What gets sent at checkout (add holiday: quantities.holiday inside the submit handler)
+      items: { bouquet: quantities.bouquet, arrangement: quantities.arrangement, holiday: quantities.holiday },
       method: m,
       date: dateInput.value,
       name: nameInput.value.trim(),
@@ -261,6 +264,8 @@ function initOrder(form) {
     track('checkout_click', {
       bouquets: quantities.bouquet,
       arrangements: quantities.arrangement,
+      // 4. add holidays: quantities.holiday to the checkout_click analytics call so Umami counts them
+      holidays: quantities.holiday,
       method: m,
       zone: m === 'delivery' ? (quote?.zone || 'none') : 'pickup',
       lead: leadBucket(dateInput.value),
