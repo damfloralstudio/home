@@ -135,3 +135,7 @@
 .hero-order{display:inline-flex;align-items:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:14px 22px;background:var(--ink);border:1px solid var(--ink);color:var(--paper);transition:background .2s}
 .hero-order:hover{background:#45433d;opacity:1}
 @media(max-width:600px){.header-order{font-size:11px;letter-spacing:.1em;margin-right:6px}.hero-order{font-size:11px;letter-spacing:.11em;padding:14px 17px}}
+
+/* Holiday Tree: centered on its own row above the other products */
+.tg-product[data-product="holiday"]{grid-column:1/-1;width:calc((100% - 40px)/2);justify-self:center}
+@media(max-width:700px){.tg-product[data-product="holiday"]{width:100%}}
