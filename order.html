@@ -30,6 +30,22 @@
     <fieldset class="tg-products">
       <legend class="sr-only">Choose your flowers</legend>
 
+      <article class="tg-product" data-product="holiday">
+        <figure class="tg-photo"><img src="assets/holiday.jpeg" width="963" height="1440" alt="A tabletop arrangement of winter greens with silver and bronze accents"></figure>
+        <div class="tg-product-body">
+          <h2 id="holiday-name">The DAM Holiday Tree</h2>
+          <p class="tg-subtitle">Designer’s Choice</p>
+          <p class="tg-price">$95</p>
+          <div class="tg-desc"><p>A handcrafted tabletop tree made with fresh winter greenery and fresh-cut flowers, accented with silver and bronze. The exact greenery and flowers may vary with availability. Any substitutions will have a similar shimmer and keep the overall color palette and style close to what’s pictured.</p></div>
+          <div class="tg-stepper" role="group" aria-labelledby="holiday-name holiday-qty-label">
+            <span class="tg-qty-label" id="holiday-qty-label">Quantity <span class="tg-max">(max 3)</span></span>
+            <button type="button" class="tg-step" data-step="-1" aria-label="Remove one Holiday Tree">−</button>
+            <output class="tg-qty" aria-live="polite">0</output>
+            <button type="button" class="tg-step" data-step="1" aria-label="Add one Holiday Tree">+</button>
+          </div>
+        </div>
+      </article>
+      
       <article class="tg-product" data-product="bouquet">
         <figure class="tg-photo"><img src="assets/sunflower.webp" width="963" height="1440" alt="Seasonal bouquet with yellow sunflowers"></figure>
         <div class="tg-product-body">
@@ -58,22 +74,6 @@
             <button type="button" class="tg-step" data-step="-1" aria-label="Remove one Arrangement">−</button>
             <output class="tg-qty" aria-live="polite">0</output>
             <button type="button" class="tg-step" data-step="1" aria-label="Add one Arrangement">+</button>
-          </div>
-        </div>
-      </article>
-
-      <article class="tg-product" data-product="holiday">
-        <figure class="tg-photo"><img src="assets/holiday.jpeg" width="963" height="1440" alt="A tabletop arrangement of winter greens with silver and bronze accents"></figure>
-        <div class="tg-product-body">
-          <h2 id="holiday-name">The DAM Holiday Tree</h2>
-          <p class="tg-subtitle">Designer’s Choice</p>
-          <p class="tg-price">$95</p>
-          <div class="tg-desc"><p>A handcrafted tabletop tree made with fresh winter greenery and fresh-cut flowers, accented with silver and bronze. The exact greenery and flowers may vary with availability. Any substitutions will have a similar shimmer and keep the overall color palette and style close to what’s pictured.</p></div>
-          <div class="tg-stepper" role="group" aria-labelledby="holiday-name holiday-qty-label">
-            <span class="tg-qty-label" id="holiday-qty-label">Quantity <span class="tg-max">(max 3)</span></span>
-            <button type="button" class="tg-step" data-step="-1" aria-label="Remove one Holiday Tree">−</button>
-            <output class="tg-qty" aria-live="polite">0</output>
-            <button type="button" class="tg-step" data-step="1" aria-label="Add one Holiday Tree">+</button>
           </div>
         </div>
       </article>
