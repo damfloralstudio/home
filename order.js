@@ -17,7 +17,7 @@ const PREFILL_KEY = 'dam-inquiry-prefill';
 const PRODUCTS = {
   bouquet: { name: 'Bouquet', plural: 'Bouquets', price: 100, max: 3 },
   arrangement: { name: 'Arrangement', plural: 'Arrangements', price: 200, max: 2 },
-  holiday: { name: 'Holiday Tree', plural: 'Holiday Trees', price: 95, max: 3 },
+  holiday: { name: 'Holiday Tree', plural: 'Holiday Trees', price: 100, max: 3 },
 };
 
 // Analytics must never break checkout (blocked script, slow load, errors).
